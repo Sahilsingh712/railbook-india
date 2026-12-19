@@ -209,6 +209,10 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(filePath).pipe(res);
 });
 
-server.listen(PORT, () => {
-  console.log(`Railway Ticket Booking System (demo) running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Railway Ticket Booking System (demo) running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = server;
