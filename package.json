@@ -1,0 +1,1 @@
+{"description":"IRCTC-style railway ticket booking system in JavaScript (demo)","main":"server.js","name":"railway-ticket-booking-system","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}

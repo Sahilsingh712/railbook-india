@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef1f6; color: #17202b; }
+header { background: #0e2f57; color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; }
+.brand { font-size: 20px; font-weight: 800; }
+.brand span { color: #f26a1b; }
+nav { margin-left: auto; display: flex; gap: 6px; }
+.nav { background: transparent; color: #dbe6f5; border: 0; padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.nav.active { background: #fff; color: #0e2f57; }
+.demo-banner { background: #f26a1b; color: #fff; text-align: center; font-size: 12px; font-weight: 700; padding: 6px; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+.hero { background: linear-gradient(135deg, #123a6d, #0e2f57); color: #fff; border-radius: 20px; padding: 20px; }
+.hero h1 { margin: 0; }
+.card { background: #fff; color: #17202b; border-radius: 14px; padding: 16px; margin-top: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 10px; }
+label { flex: 1; min-width: 140px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #5b6b7c; display: flex; flex-direction: column; gap: 4px; }
+select, input { padding: 10px; border: 1px solid #dde3ec; border-radius: 10px; font-size: 15px; width: 100%; }
+button { cursor: pointer; font: inherit; }
+.primary { background: #f26a1b; color: #fff; border: 0; border-radius: 10px; padding: 12px 20px; font-weight: 800; }
+#swap { background: #f26a1b; color: #fff; border: 0; border-radius: 999px; width: 38px; height: 38px; font-size: 17px; }
+.ai-row { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.ai-row input { flex: 1; }
+.ai-answer { font-size: 14px; color: #123a6d; white-space: pre-line; }
+.train { background: #fff; border: 1px solid #dde3ec; border-radius: 16px; padding: 16px; margin-top: 12px; }
+.train h3 { margin: 0 0 4px; }
+.times { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin: 8px 0; }
+.classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.cls { border-radius: 12px; padding: 10px; text-align: left; border: 1px solid; background: #fff; }
+.cls.AVAILABLE { background: #e3f4ea; border-color: #17724566; }
+.cls.RAC { background: #fdf0dd; border-color: #b25e0966; }
+.cls.WL { background: #fbe7e5; border-color: #b3261e66; }
+.cls b { font-size: 16px; }
+.ticket { background: #fff; border-radius: 16px; overflow: hidden; margin-top: 12px; border: 1px solid #dde3ec; }
+.ticket-head { background: #0e2f57; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; }
+.ticket-body { padding: 16px; }
+.pnr { font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+.captcha { font-family: monospace; font-size: 22px; font-weight: 800; letter-spacing: 6px; background: #0e2f57; color: #fff; padding: 6px 14px; border-radius: 8px; text-decoration: line-through; }
+.warn { background: #fdf0dd; color: #b25e09; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 600; }
+footer { text-align: center; color: #5b6b7c; font-size: 12px; padding: 24px 16px 40px; }
+@media (max-width: 600px) { .times { font-size: 16px; } nav { margin-left: 0; } }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal[hidden] { display: none; }
+.modal-card { background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 430px; max-height: 92vh; overflow-y: auto; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+.modal-head button { border: 0; background: #eef1f6; border-radius: 999px; width: 32px; height: 32px; }
+.tabs { display: flex; gap: 6px; margin: 12px 0; }
+.tab { border: 0; background: #eef1f6; padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.tab.active { background: #0e2f57; color: #fff; }
+.modal-card label { margin-bottom: 10px; text-transform: none; font-size: 13px; }
+.hint { font-size: 12px; color: #5b6b7c; }
+.error { color: #b3261e; font-size: 13px; font-weight: 600; }
+.info { color: #177245; font-size: 13px; font-weight: 600; }
+#user-area { display: flex; align-items: center; gap: 8px; font-weight: 700; }

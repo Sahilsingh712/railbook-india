@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RailBook India — Railway Ticket Booking (Demo)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">🚆 RailBook <span>India</span></div>
+    <nav>
+      <button data-tab="book" class="nav active">Book Ticket</button>
+      <button data-tab="bookings" class="nav">My Bookings</button>
+      <button data-tab="pnr" class="nav">PNR Status</button>
+      <button data-tab="fare" class="nav">Fare Enquiry</button>
+    </nav>
+    <span id="user-area"><button id="login-btn" class="primary">Login</button></span>
+  </header>
+  <div class="demo-banner">DEMO SYSTEM — practice booking only. No real IRCTC ticket, payment or login.</div>
+
+  <main>
+    <section id="tab-book">
+      <div class="hero">
+        <h1>Book Train Tickets</h1>
+        <p>Search trains, check availability, pay by UPI / Card / Net Banking (demo).</p>
+        <form id="search-form" class="card">
+          <div class="row">
+            <label>From <select id="from"></select></label>
+            <button type="button" id="swap" aria-label="Swap stations">⇄</button>
+            <label>To <select id="to"></select></label>
+          </div>
+          <div class="row">
+            <label>Date <input type="date" id="date" /></label>
+            <label>Quota
+              <select id="quota">
+                <option value="GN">General</option>
+                <option value="TQ">Tatkal</option>
+                <option value="PT">Premium Tatkal</option>
+                <option value="LD">Ladies</option>
+                <option value="SS">Senior Citizen</option>
+              </select>
+            </label>
+            <button type="submit" class="primary">Search Trains</button>
+          </div>
+          <p class="ai-row">
+            🤖 AI assistant:
+            <input id="ai-input" placeholder='Try "Vadodara to Delhi tomorrow sleeper"' />
+            <button type="button" id="ai-ask">Ask AI</button>
+          </p>
+          <p id="ai-answer" class="ai-answer"></p>
+        </form>
+      </div>
+      <div id="results"></div>
+      <div id="booking-flow"></div>
+    </section>
+
+    <section id="tab-bookings" hidden>
+      <h2>My Bookings</h2>
+      <div id="my-bookings"></div>
+    </section>
+
+    <section id="tab-fare" hidden>
+      <h2>💰 Fare Enquiry</h2>
+      <form id="fare-form" class="card">
+        <div class="row">
+          <label>Train <select id="fare-train"></select></label>
+          <label>From <select id="fare-from"></select></label>
+          <label>To <select id="fare-to"></select></label>
+        </div>
+        <div class="row">
+          <label>Date <input type="date" id="fare-date"></label>
+          <label>Quota
+            <select id="fare-quota">
+              <option value="GN">General</option>
+              <option value="TQ">Tatkal</option>
+              <option value="PT">Premium Tatkal</option>
+              <option value="LD">Ladies</option>
+              <option value="SS">Senior Citizen</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Check Fare</button>
+        </div>
+      </form>
+      <div id="fare-result"></div>
+    </section>
+
+    <section id="tab-pnr" hidden>
+      <h2>PNR Status Enquiry</h2>
+      <form id="pnr-form" class="card row">
+        <input id="pnr-input" inputmode="numeric" maxlength="10" placeholder="10-digit PNR" />
+        <button class="primary" type="submit">Check Status</button>
+      </form>
+      <div id="pnr-result"></div>
+    </section>
+  </main>
+
+  <div id="login-modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <b>RailBook India Login</b>
+        <button id="login-close" aria-label="Close login">✕</button>
+      </div>
+      <p class="hint">Login with your User ID to book tickets. Demo accounts are stored only in this browser — never enter your real IRCTC password.</p>
+      <div class="tabs">
+        <button data-view="login" class="tab active">Login</button>
+        <button data-view="register" class="tab">Register</button>
+        <button data-view="forgot" class="tab">Forgot Password</button>
+      </div>
+      <p id="login-error" class="error"></p>
+      <p id="login-info" class="info"></p>
+
+      <form id="view-login">
+        <label>User ID <input id="login-userid" placeholder="Enter your User ID" autocomplete="username"></label>
+        <label>Password <input id="login-password" type="password" placeholder="Enter password" autocomplete="current-password"></label>
+        <label>Captcha <span class="row" style="margin:0"><span class="captcha" id="login-captcha-code"></span>
+          <button type="button" id="login-captcha-refresh">↻</button>
+          <input id="login-captcha" placeholder="Enter code" style="text-transform:uppercase"></span></label>
+        <button class="primary" type="submit" style="width:100%">Login</button>
+        <p class="hint">⚡ Demo account — User ID: <b>gaurav123</b> · Password: <b>railbook123</b>
+          <button type="button" id="fill-demo">Fill demo account</button></p>
+      </form>
+
+      <form id="view-register" hidden>
+        <label>Full name <input id="reg-name" placeholder="e.g. Gaurav Kumar"></label>
+        <label>Choose your User ID (unique) <input id="reg-userid" placeholder="e.g. gaurav_kumar21"></label>
+        <p id="reg-userid-status" class="hint"></p>
+        <label>Email <input id="reg-email" type="email" placeholder="you@example.com"></label>
+        <label>Mobile number <input id="reg-mobile" inputmode="numeric" maxlength="10" placeholder="9876543210"></label>
+        <label>Password <input id="reg-password" type="password" placeholder="Minimum 6 characters"></label>
+        <label>Confirm password <input id="reg-confirm" type="password" placeholder="Repeat password"></label>
+        <button class="primary" type="submit" style="width:100%">Register &amp; Login</button>
+      </form>
+
+      <form id="view-forgot" hidden>
+        <label>User ID / Email <input id="forgot-id" placeholder="e.g. gaurav123"></label>
+        <button class="primary" type="submit" style="width:100%">Send reset link</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>Built in JavaScript (Node.js + HTML/CSS/JS) · Demo fares &amp; availability · Tatkal opens 10 AM (AC) / 11 AM (Sleeper) IST</footer>
+  <script src="app.js"></script>
+</body>
+</html>
