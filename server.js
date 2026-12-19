@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const { STATIONS, TRAINS, CLASS_INFO } = require("./data");
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const bookings = []; 
 const CONVENIENCE_FEE = 15;
 const GST_ON_FEE = 3;
